@@ -1,9 +1,10 @@
 <?php
 session_start();
 require_once "koneksi.php";
-//require_once "auth.php";
+require_once "auth.php";
 
-$sql = "SELECT id, no_anggota, nama_lengkap, email, no_hp, jenis_anggota, alamat FROM anggota ORDER BY id ASC";
+$sql = "SELECT id, no_anggota, nama_lengkap, email, no_hp, jenis_anggota, alamat 
+        FROM anggota ORDER BY id ASC";
 $hasil = mysqli_query($koneksi, $sql);
 ?>
 <!DOCTYPE html>
@@ -15,10 +16,10 @@ $hasil = mysqli_query($koneksi, $sql);
 <body>
     Selamat datang <?= $_SESSION['username']?></h1>
     <h2>Data Anggota Perpustakaan Terdaftar</h2>
-    <!-- <form action="logout.php" method="POST" style="display:inline;"
+    <form action="logout.php" method="POST" style="display:inline;"
         onsubmit="return confirm('Yakin ingin logout?');">
         <button type="submit">Logout</button>
-    </form> -->
+    </form> 
     <a href="form_anggota.php">
         <button>Tambah Data Anggota</button>
     </a>
